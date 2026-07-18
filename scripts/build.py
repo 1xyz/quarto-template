@@ -4,6 +4,7 @@ Invoked via the `build-paper` entry point (see pyproject.toml), so it
 runs inside the project's uv-managed environment: `uv run build-paper`.
 """
 
+import argparse
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,21 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--name",
+        default="output",
+        help="Base output filename, without extension (default: output). "
+        "Produces <name>.pdf and <name>.html.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="_output",
+        help="Directory to write rendered files into, relative to the "
+        "project root (default: _output).",
+    )
+    args = parser.parse_args()
+
     if shutil.which("quarto") is None:
         print(
             "error: `quarto` was not found on PATH.\n"
@@ -25,14 +41,25 @@ def main() -> None:
         raise SystemExit(1)
 
     result = subprocess.run(
-        ["quarto", "render", "index.qmd"],
+        [
+            "quarto",
+            "render",
+            "index.qmd",
+            "--output-dir",
+            args.output_dir,
+            "-M",
+            f"output-file:{args.name}",
+        ],
         cwd=PROJECT_ROOT,
         check=False,
     )
     if result.returncode != 0:
         raise SystemExit(result.returncode)
 
-    print("Build complete: index.pdf and index.html generated in the project root.")
+    print(
+        f"Build complete: {args.output_dir}/{args.name}.pdf and "
+        f"{args.output_dir}/{args.name}.html generated."
+    )
 
 
 if __name__ == "__main__":

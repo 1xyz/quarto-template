@@ -3,13 +3,13 @@ __pycache__/
 *.pyc
 
 .quarto/
-/_site/
+/_output/
 /index.html
 /index.pdf
 /index.tex
 *_files/
-
-/.quarto/
 **/*.quarto_ipynb
 
 .claude/
+
+/.quarto/

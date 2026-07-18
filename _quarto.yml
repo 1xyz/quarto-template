@@ -2,6 +2,13 @@ project:
   type: default
   render:
     - index.qmd
+  output-dir: _output
+
+# Base name (no extension) for the rendered files - written as
+# <project.output-dir>/<output-file>.pdf and .html. Override per-run with
+# `uv run build-paper --name <name>` (see scripts/build.py) instead of
+# editing this value.
+output-file: output
 
 title: "Detecting DNS Tunneling Data Exfiltration"
 author: "Jane A. Researcher"
@@ -17,6 +24,8 @@ format:
     colorlinks: true
     fig-pos: "H"
     toc: false
+    geometry:
+      - margin=0.85in
   html:
     embed-resources: true
     number-sections: true

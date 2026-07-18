@@ -8,8 +8,9 @@ This is a single logical paper assembled from multiple files:
 
 - `index.qmd` is the only file passed to `quarto render`. It has no prose of its own beyond the abstract - it pulls in each file under `sections/` via `{{< include sections/NN-name.qmd >}}` shortcodes, in numeric order.
 - Because includes are resolved before Pandoc's cross-reference and citation filters run, labels defined in one section file (`#fig-...`, `#eq-...`, `#sec-...`, `#tbl-...`) can be referenced from any other section file with `@label` exactly as if everything were one file. Do not try to render a `sections/*.qmd` file directly - it is not a standalone document and cross-references will not resolve.
-- `_quarto.yml` owns all format configuration (PDF: LaTeX, numbered sections; HTML: `embed-resources: true` for a single self-contained file). Section files should not repeat format settings in their own frontmatter.
+- `_quarto.yml` owns all format configuration (PDF: LaTeX, numbered sections, tightened margins via `geometry`; HTML: `embed-resources: true` for a single self-contained file). Section files should not repeat format settings in their own frontmatter.
 - `references.bib` holds citation keys used via `[@key]`; add new sources there, not inline.
+- Rendered output goes to `_output/` (set via `project.output-dir` in `_quarto.yml`, gitignored) as `output.pdf` / `output.html` (the base name comes from the top-level `output-file` key in `_quarto.yml`). `scripts/build.py` overrides both per-run via `--name`/`--output-dir` using `quarto render`'s `-M output-file:<name>` and `--output-dir <dir>` flags - do not add per-format `output-file` entries under `format.pdf`/`format.html`, the shared top-level key already applies to every format with the correct extension.
 
 ## Adding a new section
 

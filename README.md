@@ -29,15 +29,22 @@ This creates `.venv/` and installs `jupyter`, `matplotlib`, `pandas`, and `sciki
 uv run build-paper
 ```
 
-This is a shortcut (defined in `pyproject.toml` under `[project.scripts]`) for `scripts/build.py`, which shells out to `quarto render index.qmd`. It renders both formats declared in `_quarto.yml`:
+This is a shortcut (defined in `pyproject.toml` under `[project.scripts]`) for `scripts/build.py`, which shells out to `quarto render`. It renders both formats declared in `_quarto.yml` into `_output/` (gitignored):
 
-- `index.pdf` - numbered-section academic PDF (LaTeX).
-- `index.html` - a single self-contained HTML file (`embed-resources: true`; no external assets to host separately).
+- `_output/output.pdf` - numbered-section academic PDF (LaTeX, tightened `0.85in` margins to fit more content per page).
+- `_output/output.html` - a single self-contained HTML file (`embed-resources: true`; no external assets to host separately).
+
+The output name and directory are configurable per run, without editing `_quarto.yml`:
+
+```sh
+uv run build-paper --name my-paper --output-dir dist
+# -> dist/my-paper.pdf, dist/my-paper.html
+```
 
 Equivalently, you can call Quarto directly without the shortcut:
 
 ```sh
-quarto render index.qmd
+quarto render index.qmd --output-dir _output -M output-file:output
 ```
 
 ## Repository structure
@@ -54,6 +61,7 @@ sections/
   99-appendix.qmd          # supplementary table
 references.bib            # sample citations
 assets/network-diagram.jpg
+_output/                  # rendered output.pdf / output.html (gitignored)
 ```
 
 ## Troubleshooting
