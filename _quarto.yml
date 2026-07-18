@@ -1,0 +1,30 @@
+project:
+  type: default
+  render:
+    - index.qmd
+
+title: "Detecting DNS Tunneling Data Exfiltration"
+author: "Jane A. Researcher"
+date: today
+
+bibliography: references.bib
+number-sections: true
+
+format:
+  pdf:
+    documentclass: article
+    number-sections: true
+    colorlinks: true
+    fig-pos: "H"
+    toc: false
+  html:
+    embed-resources: true
+    number-sections: true
+    toc: true
+    theme: cosmo
+    code-fold: false
+
+execute:
+  engine: jupyter
+  echo: true
+  warning: false

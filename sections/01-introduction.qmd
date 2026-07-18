@@ -1,0 +1,22 @@
+# Introduction {#sec-introduction}
+
+The Domain Name System (DNS) was designed to translate human-readable hostnames
+into IP addresses, and as a result it is rarely blocked or closely inspected by
+network security appliances. This trust makes DNS an attractive covert channel:
+an attacker can encode arbitrary data into the subdomain labels of a query and
+exfiltrate it through a chain of resolvers, a technique commonly known as
+*DNS tunneling* [@smith2024].
+
+@fig-network-diagram illustrates a typical tunneling topology, where a
+compromised host issues queries for encoded subdomains of an
+attacker-controlled domain, and an authoritative name server under the
+attacker's control decodes the payload and responds with further instructions
+or acknowledgements.
+
+![A compromised internal host tunnels data to an external attacker through a chain of DNS resolvers before reaching the attacker-controlled authoritative name server.](assets/network-diagram.jpg){#fig-network-diagram width="80%"}
+
+The remainder of this paper is organized as follows.
+@sec-methodology describes the statistical features and scoring function used
+to flag suspicious queries. @sec-results applies a simple classifier to a
+synthetic dataset to verify the approach end-to-end, and @sec-appendix lists
+supplementary parameter details.

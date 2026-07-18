@@ -1,0 +1,16 @@
+---
+abstract: |
+  DNS tunneling encodes non-DNS traffic inside DNS queries and responses to
+  exfiltrate data or maintain command-and-control channels while evading
+  traditional network monitoring. This paper outlines a lightweight detection
+  approach based on per-query statistical features and demonstrates a minimal
+  classifier trained on synthetic traffic.
+---
+
+{{< include sections/01-introduction.qmd >}}
+
+{{< include sections/02-methodology.qmd >}}
+
+{{< include sections/03-results.qmd >}}
+
+{{< include sections/99-appendix.qmd >}}

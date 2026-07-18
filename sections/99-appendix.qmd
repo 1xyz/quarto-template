@@ -1,0 +1,18 @@
+# Appendix {#sec-appendix .appendix}
+
+## Synthetic dataset parameters
+
+@tbl-params lists the distribution parameters used to generate the synthetic
+benign and tunneling query features in @sec-results.
+
+| Feature          | Benign (mean, sd) | Tunneling (mean, sd) |
+|------------------|-------------------|-----------------------|
+| Query length     | 18, 4             | 45, 8                 |
+| Label entropy    | 2.5, 0.4          | 4.0, 0.3              |
+| Subdomain count  | 1-2 (uniform)     | 3-7 (uniform)         |
+
+: Distribution parameters for the synthetic dataset. {#tbl-params}
+
+These values are illustrative only, chosen to make the classes clearly
+separable for a working end-to-end example rather than to model any
+specific real-world traffic capture.

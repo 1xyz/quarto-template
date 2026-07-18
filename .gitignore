@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+
+.quarto/
+/_site/
+/index.html
+/index.pdf
+/index.tex
+*_files/
+
+/.quarto/
+**/*.quarto_ipynb
+
+.claude/

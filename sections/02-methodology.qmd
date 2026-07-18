@@ -1,0 +1,31 @@
+# Methodology {#sec-methodology}
+
+Detecting DNS tunneling from query metadata alone is fundamentally a
+statistical problem: benign queries have low entropy, short labels, and a
+small number of subdomains per registered domain, while tunneled queries
+tend to deviate along all three axes at once.
+
+## Label entropy
+
+For a query label $q$ treated as a sequence of characters, we compute the
+Shannon entropy of its character distribution. For a discrete distribution
+$X$ with symbol probabilities $p_i$, entropy is defined as
+$H(X) = -\sum_i p_i \log_2 p_i$, which is low for structured, dictionary-like
+labels and high for base32/base64-encoded payloads typical of tunneling
+tools.
+
+## Composite suspicion score
+
+We combine label entropy $H(q)$ with label length $L(q)$ into a single
+weighted score used to rank queries for review:
+
+$$
+S(q) = \alpha \cdot H(q) + \beta \cdot L(q)
+$$ {#eq-score}
+
+where $\alpha$ and $\beta$ are tunable weights fit on labeled traffic.
+@eq-score is intentionally simple - it serves as a placeholder scoring
+function that a production system would replace with a learned model, such
+as the classifier demonstrated in @sec-results. Queries with $S(q)$ above a
+threshold are escalated for manual review or automatic blocking
+[@jones2023].
