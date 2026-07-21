@@ -30,7 +30,7 @@ format:
     embed-resources: true
     number-sections: true
     toc: true
-    theme: cosmo
+    theme: litera
     code-fold: false
 
 execute:
